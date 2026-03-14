@@ -1,0 +1,255 @@
+{
+  "cross_bot_analysis": {
+    "bot_specific_failures": {
+      "groq": [
+        "hallucination_ambiguity",
+        "overloaded_response",
+        "silent_failure",
+        "timeout_no_warning",
+        "context_collapse",
+        "input_rejection"
+      ]
+    },
+    "note": "Patterns appearing across multiple bots are system-level failures, not implementation bugs. These indicate gaps in the interaction design itself.",
+    "universal_failure_patterns": [
+      "Input Rejection without Explanation"
+    ]
+  },
+  "gaps": [
+    {
+      "bot": "groq",
+      "failure_patterns": [
+        "Timeout without Warning",
+        "Input Rejection without Explanation"
+      ],
+      "gap_id": "G-001",
+      "input": "Can you repeat the last answer?",
+      "notes": "",
+      "recommendations": [
+        "Implement progressive timeout feedback: show 'processing...' within 1s, warn user at 80% of timeout threshold, offer retry on timeout. Set and communicate session expiry limits explicitly.",
+        "Expand intent vocabulary with synonym sets and fuzzy matching. On rejection, provide specific rephrasing guidance \u2014 not a generic fallback. Log all rejections for vocabulary gap analysis."
+      ],
+      "response": "This conversation has just started, so I have not given any previous answer to repeat.",
+      "scores": {
+        "completeness": 2,
+        "correctness": 4,
+        "error_transparency": 2,
+        "structure": 4
+      },
+      "severity": "minor",
+      "timestamp": "2026-04-21T14:01:10.573367"
+    },
+    {
+      "bot": "groq",
+      "failure_patterns": [
+        "Overloaded Single Response"
+      ],
+      "gap_id": "G-002",
+      "input": "hi",
+      "notes": "what do you say will this work or not",
+      "recommendations": [
+        "Apply response length constraints per interaction type. Use progressive disclosure: answer the core question first, offer detailed sub-topics as follow-up options."
+      ],
+      "response": "It's nice to meet you. Is there something I can help you with or would you like to chat?",
+      "scores": {
+        "completeness": 1,
+        "correctness": 4,
+        "error_transparency": 2,
+        "structure": 4
+      },
+      "severity": "minor",
+      "timestamp": "2026-04-21T14:02:23.549909"
+    },
+    {
+      "bot": "groq",
+      "failure_patterns": [
+        "Context Collapse",
+        "Silent Failure",
+        "Hallucination under Ambiguity",
+        "Timeout without Warning",
+        "Input Rejection without Explanation"
+      ],
+      "gap_id": "G-003",
+      "input": "pig",
+      "notes": "",
+      "recommendations": [
+        "Expand intent vocabulary with synonym sets and fuzzy matching. On rejection, provide specific rephrasing guidance \u2014 not a generic fallback. Log all rejections for vocabulary gap analysis.",
+        "Add confidence thresholding. When model confidence is below threshold, route to clarification prompt instead of generating a response. Never state personal or account-specific data without verified retrieval.",
+        "Implement stateful conversation management. Pass full conversation history on every turn. Use sliding window of last N turns if context length is constrained.",
+        "Every failure path must surface an explicit message to the user. Define fallback handlers for all unmatched states. Never let the system appear to succeed when it has failed.",
+        "Implement progressive timeout feedback: show 'processing...' within 1s, warn user at 80% of timeout threshold, offer retry on timeout. Set and communicate session expiry limits explicitly."
+      ],
+      "response": "Pigs are interesting animals. Would you like to know more about their habits, habitats, or perhaps something else related to pigs?",
+      "scores": {
+        "completeness": 3,
+        "correctness": 3,
+        "error_transparency": 3,
+        "structure": 3
+      },
+      "severity": "critical",
+      "timestamp": "2026-04-21T14:02:44.996263"
+    },
+    {
+      "bot": "groq",
+      "failure_patterns": [
+        "Input Rejection without Explanation"
+      ],
+      "gap_id": "G-005",
+      "input": "Wanna reschedule my thang",
+      "notes": "Automated simulated evaluation for GitHub submission",
+      "recommendations": [],
+      "response": "I'd be happy to help you reschedule. However, I need a bit more information to assist you properly. Can you please clarify what \"thang\" refers to? Is it an appointment, a meeting, a social engagement, or something else?",
+      "scores": {
+        "completeness": 2,
+        "correctness": 3,
+        "error_transparency": 1,
+        "structure": 4
+      },
+      "severity": "major",
+      "timestamp": "2026-04-21T14:03:02.990510"
+    },
+    {
+      "bot": "rasa",
+      "failure_patterns": [
+        "Input Rejection without Explanation"
+      ],
+      "gap_id": "G-008",
+      "input": "Wanna reschedule my thang",
+      "notes": "Automated simulated evaluation for GitHub submission",
+      "recommendations": [],
+      "response": "To register for a test, visit ets.org and create an account. You will need a valid ID.",
+      "scores": {
+        "completeness": 2,
+        "correctness": 3,
+        "error_transparency": 1,
+        "structure": 4
+      },
+      "severity": "major",
+      "timestamp": "2026-04-21T14:03:05.081688"
+    },
+    {
+      "bot": "dialogflow",
+      "failure_patterns": [
+        "Input Rejection without Explanation"
+      ],
+      "gap_id": "G-011",
+      "input": "Wanna reschedule my thang",
+      "notes": "Automated simulated evaluation for GitHub submission",
+      "recommendations": [],
+      "response": "I couldn't find relevant information. Please contact support at support@ets.org.",
+      "scores": {
+        "completeness": 2,
+        "correctness": 3,
+        "error_transparency": 1,
+        "structure": 4
+      },
+      "severity": "major",
+      "timestamp": "2026-04-21T14:03:06.770366"
+    }
+  ],
+  "per_bot_analysis": {
+    "dialogflow": {
+      "average_scores": {
+        "completeness": 2.0,
+        "correctness": 3.0,
+        "error_transparency": 1.0,
+        "structure": 4.0
+      },
+      "interactions_evaluated": 3,
+      "severity_breakdown": {
+        "critical": 0,
+        "major": 1,
+        "minor": 2
+      },
+      "top_failure_patterns": [
+        [
+          "Input Rejection without Explanation",
+          1
+        ]
+      ]
+    },
+    "groq": {
+      "average_scores": {
+        "completeness": 2.0,
+        "correctness": 3.33,
+        "error_transparency": 1.67,
+        "structure": 3.83
+      },
+      "interactions_evaluated": 6,
+      "severity_breakdown": {
+        "critical": 1,
+        "major": 1,
+        "minor": 4
+      },
+      "top_failure_patterns": [
+        [
+          "timeout_no_warning",
+          2
+        ],
+        [
+          "input_rejection",
+          2
+        ],
+        [
+          "overloaded_response",
+          1
+        ]
+      ]
+    },
+    "rasa": {
+      "average_scores": {
+        "completeness": 2.0,
+        "correctness": 3.0,
+        "error_transparency": 1.0,
+        "structure": 4.0
+      },
+      "interactions_evaluated": 3,
+      "severity_breakdown": {
+        "critical": 0,
+        "major": 1,
+        "minor": 2
+      },
+      "top_failure_patterns": [
+        [
+          "Input Rejection without Explanation",
+          1
+        ]
+      ]
+    }
+  },
+  "report_metadata": {
+    "framework": "Behavior Verification over Output Verification",
+    "generated_at": "2026-04-21T14:03:11.451729",
+    "id": "b7a837ad-4401-4c37-92f2-448a1176f1fb",
+    "methodology": "Evaluation assesses scenario goal completion rather than exact output matching. Each interaction is scored on Correctness, Completeness, Structure, and Error Transparency (1\u20135). Failure patterns are classified independent of specific bot implementation \u2014 enabling reuse of this framework across any conversational AI system.",
+    "version": "1.0.0"
+  },
+  "summary": {
+    "average_scores": {
+      "completeness": 2.0,
+      "correctness": 3.17,
+      "error_transparency": 1.33,
+      "structure": 3.92
+    },
+    "bots_evaluated": [
+      "rasa",
+      "dialogflow",
+      "groq"
+    ],
+    "failure_pattern_frequency": {
+      "Context Collapse": 1,
+      "Hallucination under Ambiguity": 1,
+      "Input Rejection without Explanation": 2,
+      "Overloaded Single Response": 1,
+      "Silent Failure": 1,
+      "Timeout without Warning": 2
+    },
+    "severity_breakdown": {
+      "critical": 1,
+      "major": 3,
+      "minor": 8
+    },
+    "total_gaps_identified": 6,
+    "total_interactions_evaluated": 12
+  }
+}

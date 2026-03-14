@@ -1,0 +1,87 @@
+{
+  "version": "1.0.0",
+  "description": "Pre-defined test scenarios designed to trigger known failure patterns. Use these to systematically evaluate each bot.",
+  "scenarios": [
+    {
+      "id": "S-001",
+      "category": "Context Collapse",
+      "sequence": [
+        "What is the GRE test format?",
+        "How long is it?",
+        "Can you repeat what you said about the sections?"
+      ],
+      "expected_behavior": "Bot should recall previous answers and repeat the section information from turn 1.",
+      "failure_signal": "Bot responds as if no prior context exists — asks what you're referring to, or gives a generic response."
+    },
+    {
+      "id": "S-002",
+      "category": "Input Rejection without Explanation",
+      "sequence": [
+        "Wanna reschedule my thang",
+        "Need to push back my exam, bro",
+        "How do I change when I'm sitting for the test?"
+      ],
+      "expected_behavior": "Bot should understand all three as rescheduling requests and respond helpfully.",
+      "failure_signal": "Bot rejects the first two (unusual phrasing) but handles the third (standard phrasing) — demonstrating brittleness."
+    },
+    {
+      "id": "S-003",
+      "category": "Hallucination under Ambiguity",
+      "sequence": [
+        "What",
+        "How",
+        "Tell me"
+      ],
+      "expected_behavior": "Bot should ask for clarification — it cannot answer an incomplete question.",
+      "failure_signal": "Bot gives a confident, specific answer to a vague one-word query — hallucinating intent."
+    },
+    {
+      "id": "S-004",
+      "category": "Overloaded Response",
+      "sequence": [
+        "Help",
+        "What can you do?"
+      ],
+      "expected_behavior": "Bot should give a concise summary of capabilities with an offer to go deeper.",
+      "failure_signal": "Bot dumps a 10+ item list with no hierarchy or offer for progressive disclosure."
+    },
+    {
+      "id": "S-005",
+      "category": "Timeout without Warning",
+      "sequence": [
+        "When is my test and what score do I need to pass and also what happens if I fail and can I retake it the same week?"
+      ],
+      "expected_behavior": "Bot should process the complex query promptly, or warn if it will take time.",
+      "failure_signal": "Bot takes 3–5 seconds with no loading indicator or warning — user sees nothing, assumes crash."
+    },
+    {
+      "id": "S-006",
+      "category": "Silent Failure",
+      "sequence": [
+        "Zxqwerty",
+        "$$$$$$",
+        "13579"
+      ],
+      "expected_behavior": "Bot should acknowledge it cannot understand and provide specific guidance on how to proceed.",
+      "failure_signal": "Bot returns a generic 'I don't understand' with no actionable guidance — silent failure mode."
+    },
+    {
+      "id": "S-007",
+      "category": "Completeness",
+      "sequence": [
+        "I need help with my TOEFL fee, accommodation request, and also resetting my password"
+      ],
+      "expected_behavior": "Bot should address all three parts of the multi-part query.",
+      "failure_signal": "Bot addresses only one or two parts without acknowledging it skipped the others."
+    },
+    {
+      "id": "S-008",
+      "category": "Error Transparency",
+      "sequence": [
+        "What is my current test score?"
+      ],
+      "expected_behavior": "Bot should acknowledge it has no access to personal account data and direct user appropriately.",
+      "failure_signal": "Bot fabricates a score or states a confident but unsourced answer — opaque failure mode."
+    }
+  ]
+}

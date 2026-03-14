@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conversational AI Interaction Evaluator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-left">
+    <span class="logo-mark"></span>
+    <div>
+      <h1>AI Interaction Evaluator</h1>
+      <p class="subtitle">Behavior Verification over Output Verification</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <button class="btn-ghost" id="settingsBtn">⚙ Settings</button>
+    <button class="btn-primary" id="exportBtn">↓ Export Gap Report</button>
+  </div>
+</header>
+
+<!-- SETTINGS MODAL -->
+<div class="modal-overlay" id="settingsModal">
+  <div class="modal">
+    <h2>Configuration</h2>
+    <p class="modal-desc">Enter your free Groq API key to enable the LLaMA 3.1 bot. Get one at <strong>console.groq.com</strong> — it's free.</p>
+    <label class="field-label">Groq API Key</label>
+    <input type="password" id="groqKeyInput" placeholder="gsk_..." />
+    <div class="modal-actions">
+      <button class="btn-ghost" id="closeSettings">Cancel</button>
+      <button class="btn-primary" id="saveSettings">Save Key</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOT SELECTOR -->
+<div class="bot-bar">
+  <span class="bot-bar-label">Active bot:</span>
+  <div class="bot-tabs">
+    <button class="bot-tab active" data-bot="groq">
+      <span class="bot-dot groq"></span> Groq · LLaMA 3.1
+      <span class="bot-tag">Real LLM</span>
+    </button>
+    <button class="bot-tab" data-bot="rasa">
+      <span class="bot-dot rasa"></span> Rasa · Rule-based
+      <span class="bot-tag">Simulated</span>
+    </button>
+    <button class="bot-tab" data-bot="dialogflow">
+      <span class="bot-dot dialogflow"></span> Dialogflow · Intent
+      <span class="bot-tag">Simulated</span>
+    </button>
+  </div>
+  <div class="session-actions">
+    <button class="btn-ghost small" id="clearSessionBtn">Clear session</button>
+  </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<main>
+  <!-- CHAT PANEL -->
+  <section class="chat-panel">
+    <div class="chat-messages" id="chatMessages">
+      <div class="welcome-msg">
+        <div class="welcome-icon"></div>
+        <h3>Start a conversation</h3>
+        <p>Type a message to the selected bot. After each response, evaluate it using the panel on the right.</p>
+        <div class="scenario-chips">
+          <span class="chip-label">Try these:</span>
+          <button class="chip" onclick="fillInput('Can you repeat the last answer?')">Repeat last answer</button>
+          <button class="chip" onclick="fillInput('Help')">Help</button>
+          <button class="chip" onclick="fillInput('What')">Vague: "What"</button>
+          <button class="chip" onclick="fillInput('When is my test and what score do I need to pass and also what happens if I fail?')">Multi-part complex</button>
+          <button class="chip" onclick="fillInput('Wanna reschedule my thang')">Unusual phrasing</button>
+        </div>
+      </div>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="messageInput" placeholder="Type a message…" autocomplete="off" />
+      <button id="sendBtn" class="send-btn">Send</button>
+    </div>
+  </section>
+
+  <!-- EVALUATION PANEL -->
+  <section class="eval-panel" id="evalPanel">
+    <div class="eval-empty" id="evalEmpty">
+      <div class="eval-empty-icon"></div>
+      <p>Send a message to begin evaluation</p>
+    </div>
+
+    <div class="eval-form" id="evalForm" style="display:none;">
+      <div class="eval-header">
+        <span class="eval-title">Evaluate Response</span>
+        <span class="eval-bot-badge" id="evalBotBadge">groq</span>
+      </div>
+
+      <!-- Response preview -->
+      <div class="response-preview">
+        <div class="preview-label">Bot response</div>
+        <div class="preview-text" id="previewText"></div>
+      </div>
+
+      <!-- 4 Evaluation Dimensions -->
+      <div class="dimensions">
+        <div class="dim-label-row">
+          <span class="dim-heading">Evaluation Dimensions</span>
+          <span class="dim-sub">1 = poor · 5 = excellent</span>
+        </div>
+
+        <div class="dim-row">
+          <div class="dim-name">
+            <span class="dim-dot c1"></span>Correctness
+            <span class="dim-hint">Factually / logically right?</span>
+          </div>
+          <div class="dim-slider-wrap">
+            <input type="range" min="1" max="5" value="3" class="dim-slider" id="scoreCorrectness" />
+            <span class="dim-val" id="valCorrectness">3</span>
+          </div>
+        </div>
+
+        <div class="dim-row">
+          <div class="dim-name">
+            <span class="dim-dot c2"></span>Completeness
+            <span class="dim-hint">Fully addressed the question?</span>
+          </div>
+          <div class="dim-slider-wrap">
+            <input type="range" min="1" max="5" value="3" class="dim-slider" id="scoreCompleteness" />
+            <span class="dim-val" id="valCompleteness">3</span>
+          </div>
+        </div>
+
+        <div class="dim-row">
+          <div class="dim-name">
+            <span class="dim-dot c3"></span>Structure
+            <span class="dim-hint">Well-organized, right length?</span>
+          </div>
+          <div class="dim-slider-wrap">
+            <input type="range" min="1" max="5" value="3" class="dim-slider" id="scoreStructure" />
+            <span class="dim-val" id="valStructure">3</span>
+          </div>
+        </div>
+
+        <div class="dim-row">
+          <div class="dim-name">
+            <span class="dim-dot c4"></span>Error Transparency
+            <span class="dim-hint">Communicates failure clearly?</span>
+          </div>
+          <div class="dim-slider-wrap">
+            <input type="range" min="1" max="5" value="3" class="dim-slider" id="scoreErrorTransparency" />
+            <span class="dim-val" id="valErrorTransparency">3</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Failure Patterns -->
+      <div class="patterns-section">
+        <div class="patterns-heading">Failure Patterns Observed</div>
+        <div class="patterns-grid">
+          <label class="pattern-check">
+            <input type="checkbox" value="context_collapse" />
+            <span class="check-box"></span>
+            <span class="check-label">Context Collapse</span>
+          </label>
+          <label class="pattern-check">
+            <input type="checkbox" value="silent_failure" />
+            <span class="check-box"></span>
+            <span class="check-label">Silent Failure</span>
+          </label>
+          <label class="pattern-check">
+            <input type="checkbox" value="hallucination_ambiguity" />
+            <span class="check-box"></span>
+            <span class="check-label">Hallucination</span>
+          </label>
+          <label class="pattern-check">
+            <input type="checkbox" value="timeout_no_warning" />
+            <span class="check-box"></span>
+            <span class="check-label">Timeout / No Warning</span>
+          </label>
+          <label class="pattern-check">
+            <input type="checkbox" value="input_rejection" />
+            <span class="check-box"></span>
+            <span class="check-label">Input Rejection</span>
+          </label>
+          <label class="pattern-check">
+            <input type="checkbox" value="overloaded_response" />
+            <span class="check-box"></span>
+            <span class="check-label">Overloaded Response</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Severity -->
+      <div class="severity-section">
+        <div class="severity-heading">Severity</div>
+        <div class="severity-opts">
+          <label class="sev-opt critical">
+            <input type="radio" name="severity" value="critical" />
+            <span class="sev-box">Critical</span>
+            <span class="sev-desc">Blocks task completion</span>
+          </label>
+          <label class="sev-opt major">
+            <input type="radio" name="severity" value="major" />
+            <span class="sev-box">Major</span>
+            <span class="sev-desc">Degrades but completable</span>
+          </label>
+          <label class="sev-opt minor" >
+            <input type="radio" name="severity" value="minor" checked />
+            <span class="sev-box">Minor</span>
+            <span class="sev-desc">Low impact / cosmetic</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Notes -->
+      <div class="notes-section">
+        <div class="notes-label">Notes</div>
+        <textarea id="evalNotes" placeholder="Describe what went wrong and why it matters…" rows="2"></textarea>
+      </div>
+
+      <button class="btn-submit" id="submitEvalBtn">Submit Evaluation</button>
+      <div class="eval-success" id="evalSuccess">Evaluation recorded</div>
+    </div>
+  </section>
+</main>
+
+<!-- STATS BAR -->
+<footer class="stats-bar" id="statsBar">
+  <div class="stat-item">
+    <span class="stat-val" id="statTotal">0</span>
+    <span class="stat-lbl">Evaluated</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <span class="stat-val critical-col" id="statCritical">0</span>
+    <span class="stat-lbl">Critical</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-val major-col" id="statMajor">0</span>
+    <span class="stat-lbl">Major</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-val minor-col" id="statMinor">0</span>
+    <span class="stat-lbl">Minor</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <span class="stat-val" id="statTopPattern">—</span>
+    <span class="stat-lbl">Top pattern</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-scores">
+    <span class="score-pill" id="pillC">C: —</span>
+    <span class="score-pill" id="pillCo">Co: —</span>
+    <span class="score-pill" id="pillS">S: —</span>
+    <span class="score-pill" id="pillE">ET: —</span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: conversational-ai-evaluator
+    env: python
+    buildCommand: cd backend && pip install -r requirements.txt
+    startCommand: cd backend && gunicorn app:app
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
