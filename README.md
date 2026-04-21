@@ -6,7 +6,7 @@ Built to evaluate three systems: a real LLM (Groq/LLaMA 3.1), a rule-based Rasa 
 
 ---
 
-## 🚀 Live Demo & Explainer Video
+## 🚀 Live Demo
 
 - **Live Application:** [**Click here to try the Evaluator!**](https://huggingface.co/spaces/Radheshyam2006/conversational-ai-evaluator)
 
