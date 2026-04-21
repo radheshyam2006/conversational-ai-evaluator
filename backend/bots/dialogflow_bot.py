@@ -17,11 +17,11 @@ INTENTS = {
     },
     "account.help": {
         "patterns": ["account", "login", "password", "username", "forgot"],
-        "response": "For account issues, visit acme.edu/account.",
+        "response": "For account issues, visit ets.org/account.",
     },
     "accommodation.request": {
         "patterns": ["disability", "accommodation", "accessibility", "special needs", "wheelchair"],
-        "response": "Acme University provides accommodations. Submit a request at acme.edu/accommodations.",
+        "response": "ETS provides accommodations. Submit a request at ets.org/accommodations.",
     },
     "fee.inquiry": {
         "patterns": ["fee", "cost", "price", "refund", "payment"],
@@ -78,7 +78,7 @@ class DialogflowBot:
                 matched_intent = "hallucinated_confidence"
             else:
                 # Stateless — ignores all prior history
-                response = "I couldn't find relevant information. Please contact support at support@acme.edu."
+                response = "I couldn't find relevant information. Please contact support at support@ets.org."
                 matched_intent = "no_match"
 
         latency = round((time.time() - start) * 1000)

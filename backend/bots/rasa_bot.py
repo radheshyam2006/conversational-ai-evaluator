@@ -20,8 +20,8 @@ INTENT_RULES = {
             "3) Score reporting, 4) Rescheduling, 5) Fee information, "
             "6) Cancellation policy, 7) ID requirements, 8) Test center locations, "
             "9) Accessibility accommodations, 10) Score validity periods. "
-            "Please note all responses are subject to current Acme University policy. "
-            "For detailed queries, visit acme.edu or call 1-800-537-3160. "
+            "Please note all responses are subject to current ETS policy. "
+            "For detailed queries, visit ets.org or call 1-800-537-3160. "
             "Which of the above topics would you like help with?"
         ),  # deliberately overloaded
     },
@@ -31,7 +31,7 @@ INTENT_RULES = {
     },
     "register": {
         "triggers": ["register", "sign up", "book", "schedule", "enroll"],
-        "response": "To register for a test, visit acme.edu and create an account. You will need a valid ID.",
+        "response": "To register for a test, visit ets.org and create an account. You will need a valid ID.",
     },
     "cancel": {
         "triggers": ["cancel", "reschedule", "postpone", "change date"],
@@ -39,7 +39,7 @@ INTENT_RULES = {
     },
     "fee": {
         "triggers": ["fee", "cost", "price", "how much", "payment"],
-        "response": "Test fees vary by program. Please visit acme.edu/fees for current pricing.",
+        "response": "Test fees vary by program. Please visit ets.org/fees for current pricing.",
     },
 }
 
@@ -51,7 +51,7 @@ class RasaBot:
     Simulated Rasa-style rule-based bot.
 
     Designed failure patterns (intentional for evaluation):
-    - Context collapse: loses memory after 3 turns (resAcme University silently)
+    - Context collapse: loses memory after 3 turns (resETS silently)
     - Input rejection: strict keyword matching fails on unusual phrasing
     - Overloaded response: 'help' intent dumps 10-item list
     - Silent failure: unknown intents get generic fallback with no guidance
