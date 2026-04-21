@@ -1,11 +1,3 @@
----
-title: Conversational AI Evaluator
-emoji: 💬
-colorFrom: blue
-colorTo: indigo
-sdk: docker
-pinned: false
----
 # Conversational AI Interaction Evaluator
 
 A structured methodology and web tool for assessing quality, consistency, and reliability of AI chatbot responses — grounded in **behavior verification over output verification**.
@@ -17,7 +9,6 @@ Built to evaluate three systems: a real LLM (Groq/LLaMA 3.1), a rule-based Rasa 
 ## 🚀 Live Demo & Explainer Video
 
 - **Live Application:** [**Click here to try the Evaluator!**](https://huggingface.co/spaces/Radheshyam2006/conversational-ai-evaluator)
-- **Demo:** [**Watch the Video Explanation**](INSERT_drive_link )
 
 > *Note: Free tier deployments may take 30-50 seconds to spin up on the first request.*
 
